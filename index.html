@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spotify Profile</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111111;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --soft:#f8f8f8;
+      --card:#fcfcfc;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px;
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      padding-bottom:20px;
+      border-bottom:1px solid var(--line);
+      margin-bottom:20px;
+    }
+    .title{
+      font-size:32px;
+      font-weight:800;
+      letter-spacing:-0.03em;
+      margin:0;
+    }
+    .sub{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      max-width:700px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    button.primary{
+      background:var(--text);
+      color:#fff;
+      border-color:var(--text);
+    }
+    button:hover{opacity:.92}
+    .grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column}
+    }
+    .col{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 14px 0;
+      font-size:15px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+    .profile{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .avatar{
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      border:1px solid var(--line);
+      object-fit:cover;
+      background:#f3f4f6;
+    }
+    .name{
+      font-size:22px;
+      font-weight:800;
+      margin:0 0 4px 0;
+    }
+    .meta{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .now{
+      display:grid;
+      grid-template-columns:90px 1fr;
+      gap:14px;
+      align-items:center;
+    }
+    .cover{
+      width:90px;
+      height:90px;
+      border-radius:14px;
+      object-fit:cover;
+      border:1px solid var(--line);
+      background:#f3f4f6;
+    }
+    .track{
+      font-size:20px;
+      font-weight:800;
+      margin:0 0 6px 0;
+      line-height:1.2;
+    }
+    .artist{
+      color:var(--muted);
+      margin:0 0 8px 0;
+      line-height:1.5;
+    }
+    .pill{
+      display:inline-block;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      color:var(--muted);
+      background:#fff;
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns:28px 56px 1fr auto;
+      gap:12px;
+      align-items:center;
+      min-width:0;
+    }
+    .item.compact{
+      grid-template-columns:28px 1fr auto;
+    }
+    .item img{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      object-fit:cover;
+      border:1px solid var(--line);
+      background:#f3f4f6;
+    }
+    .rank{
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      text-align:center;
+    }
+    .main{
+      min-width:0;
+    }
+    .main .t{
+      font-weight:700;
+      line-height:1.3;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .main .s{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:4px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .ext{
+      font-size:13px;
+      color:var(--muted);
+      text-decoration:none;
+      border-bottom:1px solid var(--line);
+      padding-bottom:1px;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .hidden{display:none !important}
+    .error{
+      border-color:#fecaca;
+      background:#fff7f7;
+      color:#991b1b;
+    }
+    .footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    }
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break:break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 class="title">Spotify Profile</h1>
+        <div class="sub">
+          A minimalist site that shows your Spotify profile, currently playing track, top artists,
+          top tracks, recent listening, and playlists.
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="loginBtn">Connect Spotify</button>
+        <button id="refreshBtn" class="hidden">Refresh data</button>
+        <button id="logoutBtn" class="hidden">Log out</button>
+      </div>
+    </header>
+
+    <div id="message" class="card hint">
+      Add your Spotify <strong>Client ID</strong> in the code, then click <strong>Connect Spotify</strong>.
+    </div>
+
+    <main id="app" class="grid hidden">
+      <section class="col">
+        <div class="card">
+          <h2>Profile</h2>
+          <div id="profileBox" class="profile"></div>
+        </div>
+
+        <div class="card">
+          <h2>Now Playing</h2>
+          <div id="nowPlayingBox" class="hint">Nothing is currently playing.</div>
+        </div>
+
+        <div class="card">
+          <h2>Top Tracks</h2>
+          <div id="topTracks" class="list"></div>
+        </div>
+      </section>
+
+      <section class="col">
+        <div class="card">
+          <h2>Top Artists</h2>
+          <div id="topArtists" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Recently Played</h2>
+          <div id="recentTracks" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Playlists</h2>
+          <div id="playlists" class="list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer">
+      Redirect URI this page is using:
+      <div class="mono" id="redirectUriText"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // 1) PUT YOUR CLIENT ID HERE
+    // =========================
+    const CLIENT_ID = "09204711f28d41a0b759314c4bef4cda";
+
+    // You must add this exact URL in your Spotify app's Redirect URIs
+    const REDIRECT_URI = window.location.origin + window.location.pathname;
+
+    // Scopes used by this site
+    const SCOPES = [
+      "user-read-private",
+      "user-top-read",
+      "user-read-recently-played",
+      "user-read-currently-playing",
+      "playlist-read-private",
+      "playlist-read-collaborative"
+    ].join(" ");
+
+    const AUTH_URL = "https://accounts.spotify.com/authorize";
+    const TOKEN_URL = "https://accounts.spotify.com/api/token";
+    const API_BASE = "https://api.spotify.com/v1";
+
+    const STORAGE = {
+      accessToken: "spotify_access_token",
+      refreshToken: "spotify_refresh_token",
+      expiresAt: "spotify_expires_at",
+      codeVerifier: "spotify_code_verifier"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      loginBtn: $("loginBtn"),
+      refreshBtn: $("refreshBtn"),
+      logoutBtn: $("logoutBtn"),
+      message: $("message"),
+      app: $("app"),
+      redirectUriText: $("redirectUriText"),
+      profileBox: $("profileBox"),
+      nowPlayingBox: $("nowPlayingBox"),
+      topArtists: $("topArtists"),
+      topTracks: $("topTracks"),
+      recentTracks: $("recentTracks"),
+      playlists: $("playlists")
+    };
+
+    els.redirectUriText.textContent = REDIRECT_URI;
+
+    function setMessage(html, isError = false) {
+      els.message.innerHTML = html;
+      els.message.classList.toggle("error", isError);
+      els.message.classList.remove("hidden");
+    }
+
+    function showApp(show) {
+      els.app.classList.toggle("hidden", !show);
+      els.refreshBtn.classList.toggle("hidden", !show);
+      els.logoutBtn.classList.toggle("hidden", !show);
+      els.loginBtn.classList.toggle("hidden", show);
+    }
+
+    function clearTokens() {
+      localStorage.removeItem(STORAGE.accessToken);
+      localStorage.removeItem(STORAGE.refreshToken);
+      localStorage.removeItem(STORAGE.expiresAt);
+      localStorage.removeItem(STORAGE.codeVerifier);
+    }
+
+    function getStoredAccessToken() {
+      return localStorage.getItem(STORAGE.accessToken);
+    }
+
+    function getStoredRefreshToken() {
+      return localStorage.getItem(STORAGE.refreshToken);
+    }
+
+    function isTokenExpired() {
+      const expiresAt = Number(localStorage.getItem(STORAGE.expiresAt) || 0);
+      return !expiresAt || Date.now() > expiresAt - 60_000;
+    }
+
+    async function sha256(plain) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(plain);
+      return await crypto.subtle.digest("SHA-256", data);
+    }
+
+    function base64UrlEncode(buffer) {
+      return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+    }
+
+    function randomString(length = 64) {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      const values = crypto.getRandomValues(new Uint8Array(length));
+      return Array.from(values, x => chars[x % chars.length]).join("");
+    }
+
+    async function login() {
+      if (!CLIENT_ID || CLIENT_ID === "PASTE_YOUR_SPOTIFY_CLIENT_ID_HERE") {
+        setMessage("Add your <strong>Spotify Client ID</strong> in the code first.", true);
+        return;
+      }
+
+      const codeVerifier = randomString(128);
+      localStorage.setItem(STORAGE.codeVerifier, codeVerifier);
+
+      const codeChallenge = base64UrlEncode(await sha256(codeVerifier));
+
+      const params = new URLSearchParams({
+        client_id: CLIENT_ID,
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        code_challenge_method: "S256",
+        code_challenge: codeChallenge,
+        scope: SCOPES
+      });
+
+      window.location = `${AUTH_URL}?${params.toString()}`;
+    }
+
+    async function exchangeCodeForToken(code) {
+      const codeVerifier = localStorage.getItem(STORAGE.codeVerifier);
+      if (!codeVerifier) {
+        throw new Error("Missing code verifier. Try logging in again.");
+      }
+
+      const body = new URLSearchParams({
+        client_id: CLIENT_ID,
+        grant_type: "authorization_code",
+        code,
+        redirect_uri: REDIRECT_URI,
+        code_verifier: codeVerifier
+      });
+
+      const res = await fetch(TOKEN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error_description || data.error || "Token exchange failed.");
+      }
+
+      storeTokenResponse(data);
+      localStorage.removeItem(STORAGE.codeVerifier);
+    }
+
+    async function refreshAccessToken() {
+      const refreshToken = getStoredRefreshToken();
+      if (!refreshToken) throw new Error("No refresh token available.");
+
+      const body = new URLSearchParams({
+        client_id: CLIENT_ID,
+        grant_type: "refresh_token",
+        refresh_token: refreshToken
+      });
+
+      const res = await fetch(TOKEN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error_description || data.error || "Refresh failed.");
+      }
+
+      storeTokenResponse(data, true);
+    }
+
+    function storeTokenResponse(data, isRefresh = false) {
+      localStorage.setItem(STORAGE.accessToken, data.access_token);
+      if (data.refresh_token) {
+        localStorage.setItem(STORAGE.refreshToken, data.refresh_token);
+      } else if (!isRefresh) {
+        localStorage.removeItem(STORAGE.refreshToken);
+      }
+
+      const expiresAt = Date.now() + (Number(data.expires_in || 3600) * 1000);
+      localStorage.setItem(STORAGE.expiresAt, String(expiresAt));
+    }
+
+    async function api(path) {
+      if (isTokenExpired()) {
+        await refreshAccessToken();
+      }
+
+      const token = getStoredAccessToken();
+      const res = await fetch(`${API_BASE}${path}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      if (res.status === 401) {
+        await refreshAccessToken();
+        const retryToken = getStoredAccessToken();
+        const retry = await fetch(`${API_BASE}${path}`, {
+          headers: { Authorization: `Bearer ${retryToken}` }
+        });
+        if (!retry.ok) {
+          const err = await retry.json().catch(() => ({}));
+          throw new Error(err.error?.message || "Spotify API request failed.");
+        }
+        return retry.json();
+      }
+
+      if (res.status === 204) return null;
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || "Spotify API request failed.");
+      }
+
+      return res.json();
+    }
+
+    function formatArtists(artists = []) {
+      return artists.map(a => a.name).join(", ");
+    }
+
+    function imageFor(item) {
+      if (!item) return "";
+      if (item.images?.length) return item.images[0].url;
+      if (item.album?.images?.length) return item.album.images[0].url;
+      return "";
+    }
+
+    function extUrl(item) {
+      return item?.external_urls?.spotify || "#";
+    }
+
+    function renderProfile(profile) {
+      const avatar = profile.images?.[0]?.url || "";
+      els.profileBox.innerHTML = `
+        ${avatar ? `<img class="avatar" src="${avatar}" alt="Profile image" />` : `<div class="avatar"></div>`}
+        <div>
+          <div class="name">${escapeHtml(profile.display_name || profile.id || "Spotify User")}</div>
+          <div class="meta">
+            ${profile.followers?.total ?? 0} followers<br>
+            ${escapeHtml(profile.product || "Spotify")}<br>
+            <a class="ext" target="_blank" rel="noopener" href="${extUrl(profile)}">Open on Spotify</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNowPlaying(payload) {
+      if (!payload || !payload.item) {
+        els.nowPlayingBox.innerHTML = `<div class="hint">Nothing is currently playing right now.</div>`;
+        return;
+      }
+
+      const track = payload.item;
+      const cover = imageFor(track);
+      const artist = formatArtists(track.artists);
+      const isPlaying = payload.is_playing ? "Playing now" : "Paused";
+      const album = track.album?.name || "";
+
+      els.nowPlayingBox.innerHTML = `
+        <div class="now">
+          ${cover ? `<img class="cover" src="${cover}" alt="${escapeHtml(track.name)} cover" />` : `<div class="cover"></div>`}
+          <div>
+            <div class="track">${escapeHtml(track.name)}</div>
+            <div class="artist">${escapeHtml(artist)}</div>
+            <div class="artist">${escapeHtml(album)}</div>
+            <div style="margin-top:10px">
+              <span class="pill">${isPlaying}</span>
+              <a class="ext" style="margin-left:10px" target="_blank" rel="noopener" href="${extUrl(track)}">Open on Spotify</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRankedList(el, items, kind) {
+      if (!items?.length) {
+        el.innerHTML = `<div class="hint">No data available.</div>`;
+        return;
+      }
+
+      el.innerHTML = items.map((item, i) => {
+        const image = imageFor(item);
+        const title = kind === "artist" ? item.name : item.name;
+        const sub = kind === "artist"
+          ? `${item.genres?.slice(0, 2).join(" • ") || "Artist"}`
+          : `${formatArtists(item.artists)} • ${item.album?.name || ""}`;
+
+        return `
+          <div class="item">
+            <div class="rank">${i + 1}</div>
+            ${image ? `<img src="${image}" alt="${escapeHtml(title)}" />` : `<div style="width:56px;height:56px;border:1px solid var(--line);border-radius:12px;background:#f3f4f6"></div>`}
+            <div class="main">
+              <div class="t">${escapeHtml(title)}</div>
+              <div class="s">${escapeHtml(sub)}</div>
+            </div>
+            <a class="ext" target="_blank" rel="noopener" href="${extUrl(item)}">Open</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRecent(el, items) {
+      if (!items?.length) {
+        el.innerHTML = `<div class="hint">No recent tracks found.</div>`;
+        return;
+      }
+
+      el.innerHTML = items.map((entry, i) => {
+        const track = entry.track;
+        const image = imageFor(track);
+        const when = new Date(entry.played_at).toLocaleString();
+        return `
+          <div class="item">
+            <div class="rank">${i + 1}</div>
+            ${image ? `<img src="${image}" alt="${escapeHtml(track.name)}" />` : `<div style="width:56px;height:56px;border:1px solid var(--line);border-radius:12px;background:#f3f4f6"></div>`}
+            <div class="main">
+              <div class="t">${escapeHtml(track.name)}</div>
+              <div class="s">${escapeHtml(formatArtists(track.artists))} • ${escapeHtml(when)}</div>
+            </div>
+            <a class="ext" target="_blank" rel="noopener" href="${extUrl(track)}">Open</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPlaylists(el, items) {
+      if (!items?.length) {
+        el.innerHTML = `<div class="hint">No playlists found.</div>`;
+        return;
+      }
+
+      el.innerHTML = items.map((playlist, i) => {
+        return `
+          <div class="item compact">
+            <div class="rank">${i + 1}</div>
+            <div class="main">
+              <div class="t">${escapeHtml(playlist.name)}</div>
+              <div class="s">${playlist.tracks?.total ?? 0} tracks • ${escapeHtml(playlist.owner?.display_name || playlist.owner?.id || "")}</div>
+            </div>
+            <a class="ext" target="_blank" rel="noopener" href="${extUrl(playlist)}">Open</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    async function loadData() {
+      setMessage("Loading Spotify data...");
+      showApp(true);
+
+      try {
+        const [
+          profile,
+          nowPlaying,
+          topArtists,
+          topTracks,
+          recentTracks,
+          playlists
+        ] = await Promise.all([
+          api("/me"),
+          api("/me/player/currently-playing").catch(() => null),
+          api("/me/top/artists?limit=10&time_range=medium_term"),
+          api("/me/top/tracks?limit=10&time_range=medium_term"),
+          api("/me/player/recently-played?limit=10"),
+          api("/me/playlists?limit=10")
+        ]);
+
+        renderProfile(profile);
+        renderNowPlaying(nowPlaying);
+        renderRankedList(els.topArtists, topArtists.items, "artist");
+        renderRankedList(els.topTracks, topTracks.items, "track");
+        renderRecent(els.recentTracks, recentTracks.items);
+        renderPlaylists(els.playlists, playlists.items);
+
+        setMessage(`Connected as <strong>${escapeHtml(profile.display_name || profile.id)}</strong>.`);
+      } catch (err) {
+        console.error(err);
+        showApp(false);
+        setMessage(`Error: ${escapeHtml(err.message)}<br><br>
+          Common causes:<br>
+          1. Your Client ID is missing.<br>
+          2. Your Redirect URI in Spotify does not exactly match this page URL.<br>
+          3. You changed the repo name or page URL but did not update Spotify app settings.`, true);
+      }
+    }
+
+    function cleanUrlAfterLogin() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("code");
+      url.searchParams.delete("state");
+      history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+    }
+
+    async function boot() {
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get("code");
+
+      if (code) {
+        try {
+          setMessage("Signing in with Spotify...");
+          await exchangeCodeForToken(code);
+          cleanUrlAfterLogin();
+        } catch (err) {
+          console.error(err);
+          clearTokens();
+          setMessage(`Login failed: ${escapeHtml(err.message)}`, true);
+          showApp(false);
+          return;
+        }
+      }
+
+      if (getStoredAccessToken()) {
+        await loadData();
+      } else {
+        showApp(false);
+      }
+    }
+
+    els.loginBtn.addEventListener("click", login);
+    els.refreshBtn.addEventListener("click", loadData);
+    els.logoutBtn.addEventListener("click", () => {
+      clearTokens();
+      showApp(false);
+      setMessage("Logged out.");
+    });
+
+    boot();
+  </script>
+</body>
+</html>
